@@ -20,10 +20,16 @@ namespace PowerMinder.Function
         [Function("ReminderFunction")]
         public void Run([TimerTrigger("0 0/5 * * * *")] TimerInfo myTimer)
         {
-            _logger.LogInformation($"ReminderFunction started at: {DateTime.Now}");
-            _reminderCore.ExecuteTrigerredReminders();
-            _logger.LogInformation($"ReminderFunction ended at: {DateTime.Now}");
-
+            try
+            {
+                _logger.LogInformation($"ReminderFunction started at: {DateTime.Now}");
+                _reminderCore.ExecuteTrigerredReminders();
+                _logger.LogInformation($"ReminderFunction ended at: {DateTime.Now}");
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex.Message);
+            }
 
         }
     }
