@@ -10,7 +10,16 @@ public class PowerMinderSettings : AppSettings
 
     public SmtpSettings Smtp { get; set; } = new();
 
-    public MailTemplate Templates { get; set; }=new();
+    public MailTemplate Templates { get; set; } = new();
+    public ConnectionStrings connectionStrings { get; set; } = new();
+
+}
+public class ConnectionStrings
+{
+    public string PowerMinder_ConnectionString { get; set; } = "";
+
+    public string Account_ConnectionString { get; set; } = "";
+
 }
 
 //public class SmtpSettings
@@ -29,9 +38,9 @@ public class PowerMinderSettings : AppSettings
 
 public class MailTemplate
 {
-    public string TemplateName { get; set; } = "";  
+    public string TemplateName { get; set; } = "";
 
     public string SubjectPart { get; set; } = "";
 
-    public string HtmlPart { get; set; } = "";  
+    public string HtmlPart { get; set; } = "";
 }
