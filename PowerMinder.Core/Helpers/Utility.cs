@@ -255,7 +255,7 @@ namespace PowerMinder.Engine.Helpers
 
         public async Task<bool> SendEmailToModertor(string subject, string body)
         {
-            return await SendEmail("jeanpaulazure@gmail.com,suraj595993@gmail.com", subject, body);
+            return await SendEmail("MODERATOR_EMAIL_TO_BE_REPLACED", subject, body);
         }
 
         public async Task<bool> SendBatchEmails(IList<string> emails, int batchSize = 1000)
